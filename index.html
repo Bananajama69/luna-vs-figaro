@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luna &amp; Figaro">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffc070">
 <title>Luna & Figaro: Wspaniałe Przygody</title>
 <style>
-html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #ffe0a8; overscroll-behavior: none; touch-action: none; }
-#canvas { display: block; }
+html, body { margin: 0; padding: 0; height: 100%; height: 100svh; height: 100dvh; overflow: hidden; background: #ffe0a8; overscroll-behavior: none; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+#canvas { display: block; position: fixed !important; top: 0 !important; left: 0 !important; touch-action: none; }
+/* iPhone w Safari: strona o 2 piksele wyższa od ekranu, żeby dało się ją lekko przewinąć po obrocie. */
+html.przewin { height: calc(100dvh + 2px); overflow: auto; }
+html.przewin body { height: calc(100dvh + 2px); }
 #canvas:focus { outline: none; }
 #ladowanie, #obroc { position: fixed; inset: 0; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, "Trebuchet MS", sans-serif; color: #4a3728; text-align: center; user-select: none; -webkit-user-select: none; }
 #ladowanie { z-index: 10; overflow: hidden; transition: opacity .5s ease; }
@@ -25,6 +31,8 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 #blad { display: none; margin-top: 1.5vh; padding: 12px 18px; border-radius: 16px; background: #fff8ea; color: #a03030; font-size: 17px; font-weight: 700; user-select: text; -webkit-user-select: text; }
 #obroc { z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; box-sizing: border-box; background: rgba(60, 34, 16, .72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); color: #fff8ea; font-size: clamp(20px, 6vw, 34px); font-weight: 800; line-height: 1.35; }
 #obroc.widac { display: flex; }
+#wskazowka { display: none; max-width: 21em; padding: 14px 18px; border-radius: 18px; background: rgba(255, 248, 234, .16); font-size: clamp(15px, 4.2vw, 20px); font-weight: 600; line-height: 1.45; }
+#wskazowka.widac { display: block; }
 #telefon { width: min(44vw, 200px); animation: obrot 2.6s cubic-bezier(.6, 0, .3, 1) infinite; }
 @keyframes obrot { 0%, 18% { transform: rotate(0); } 52%, 82% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
 </style>
@@ -42,15 +50,16 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 <div id="obroc" role="status">
 <svg id="telefon" viewBox="0 0 200 200" aria-hidden="true"><rect x="58" y="16" width="84" height="168" rx="16" fill="#fff8ea" stroke="#e8792b" stroke-width="7"/><rect x="68" y="36" width="64" height="122" rx="5" fill="#ffc070"/><circle cx="100" cy="171" r="6" fill="#e8792b"/><g fill="#fff8ea"><ellipse cx="100" cy="106" rx="15" ry="12"/><ellipse cx="82" cy="92" rx="6" ry="8"/><ellipse cx="94" cy="83" rx="6" ry="8.500"/><ellipse cx="107" cy="83" rx="6" ry="8.500"/><ellipse cx="119" cy="92" rx="6" ry="8"/></g></svg>
 <div id="obrocNapis"></div>
+<div id="wskazowka"></div>
 </div>
 <noscript>JavaScript is required to play / JavaScript wird benötigt / Do gry potrzebny jest JavaScript.</noscript>
 <script src="index.js"></script>
 <script>
 (function () {
 	const TEKSTY = {
-		pl: ['Luna & Figaro: Wspaniałe Przygody', 'Ładowanie…', 'Obróć ekran poziomo dla lepszych wrażeń!', 'Nie udało się uruchomić gry. Odśwież stronę albo użyj nowszej przeglądarki.'],
-		de: ['Luna & Figaro: Wunderbare Abenteuer', 'Wird geladen…', 'Drehe dein Gerät quer für ein besseres Spielerlebnis!', 'Das Spiel konnte nicht gestartet werden. Lade die Seite neu oder nutze einen neueren Browser.'],
-		en: ['Luna & Figaro: Wonderful Adventures', 'Loading…', 'Rotate your device to landscape for the best experience!', 'The game could not start. Reload the page or use a newer browser.'],
+		pl: ['Luna & Figaro: Wspaniałe Przygody', 'Ładowanie…', 'Obróć ekran poziomo dla lepszych wrażeń!', 'Nie udało się uruchomić gry. Odśwież stronę albo użyj nowszej przeglądarki.', 'Chcesz pełny ekran bez pasków? Stuknij Udostępnij, a potem „Dodaj do ekranu początkowego”.'],
+		de: ['Luna & Figaro: Wunderbare Abenteuer', 'Wird geladen…', 'Drehe dein Gerät quer für ein besseres Spielerlebnis!', 'Das Spiel konnte nicht gestartet werden. Lade die Seite neu oder nutze einen neueren Browser.', 'Vollbild ohne Leisten? Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.'],
+		en: ['Luna & Figaro: Wonderful Adventures', 'Loading…', 'Rotate your device to landscape for the best experience!', 'The game could not start. Reload the page or use a newer browser.', 'Want full screen without bars? Tap Share, then “Add to Home Screen”.'],
 	};
 	const $ = (id) => document.getElementById(id);
 	let jezyk = 'pl';
@@ -65,6 +74,7 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 			$('napis').textContent = TEKSTY[j][1];
 		}
 		$('obrocNapis').textContent = TEKSTY[j][2];
+		$('wskazowka').textContent = TEKSTY[j][4];
 		try { localStorage.setItem('luna_jezyk', j); } catch (e) { /* tryb prywatny */ }
 	};
 	let zapamietany = null;
@@ -82,6 +92,23 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 			get: () => Math.min(gestosc.get.call(window), window.lunaPiksele || 2),
 		});
 	}
+
+	// --- iPhone i iPad ---
+	const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+	// Gra otwarta ikoną z ekranu początkowego: paski przeglądarki już nie istnieją.
+	const zIkony = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+	$('wskazowka').classList.toggle('widac', ios && !zIkony);
+	document.documentElement.classList.toggle('przewin', ios && !zIkony);
+
+	// Przesunięcie palcem nigdy nie odświeża ani nie przewija strony, a dwa palce jej nie powiększają.
+	// Starszy iPhone nie zna overscroll-behavior, dlatego blokujemy też samo zdarzenie.
+	document.addEventListener('touchmove', (e) => { if (e.cancelable && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName || '')) e.preventDefault(); }, { passive: false });
+	for (const z of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(z, (e) => e.preventDefault(), { passive: false });
+
+	// Po obrocie lekko przewijamy stronę: starsze Safari chowa wtedy pasek adresu.
+	const przewin = () => { if (ios && !zIkony && innerWidth > innerHeight) scrollTo(0, 1); };
+	addEventListener('orientationchange', () => [120, 400, 900].forEach((ms) => setTimeout(przewin, ms)));
+	addEventListener('load', () => setTimeout(przewin, 300));
 
 	// --- telefon trzymany pionowo ---
 	const dotyk = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches;
@@ -142,7 +169,7 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 		$('blad').style.display = 'block';
 		$('blad').textContent = TEKSTY[jezyk][3];
 	};
-	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13721908,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13732868,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 	GODOT_CONFIG.canvas = $('canvas');
 	const brakuje = Engine.getMissingFeatures({ threads: false });
 	if (brakuje.length) {

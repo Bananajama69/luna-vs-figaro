@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luna &amp; Figaro: Wspaniałe Przygody – Polityka prywatności / Datenschutz / Privacy</title>
+<link rel="stylesheet" href="/kontakt.css">
 <style>
 :root{--krem:#fff8ea;--braz:#4a3728;--pom:#b5520f;--ram:#e8792b}
 *{box-sizing:border-box}
@@ -25,6 +26,10 @@ button{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:14p
 footer{margin-top:2em;padding-top:1em;border-top:2px solid #ecd6b0;color:#6d5745;font-size:.9rem;line-height:1.5}
 .kontakt a{color:var(--pom);font-weight:700;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #1f5fae;outline-offset:3px}
+dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(20px,4vw,36px);overflow:auto;border:1px solid rgba(255,248,234,.25);border-radius:28px;background:linear-gradient(150deg,rgba(38,84,66,.94),rgba(13,39,31,.96));color:var(--krem);box-shadow:0 30px 80px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.gora{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.gora h2{margin:0;font-size:1.7rem}
+#zamknij{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:rgba(255,248,234,.14);font-size:26px;line-height:1}
 .js section{display:none}
 .js section.widac{display:block}
 </style>
@@ -59,22 +64,24 @@ footer{margin-top:2em;padding-top:1em;border-top:2px solid #ecd6b0;color:#6d5745
 <p>Formularz jest zabezpieczony Bramką Rodzica. Zapisujemy w nim: kategorię, nick, treść wiadomości (do 250 znaków), datę, wersję gry, typ urządzenia i ostatnio graną planszę. Używamy tych danych wyłącznie do odpowiedzi na zgłoszenie i rozwiązania problemu. Prosimy nie podawać w wiadomości nazwisk, adresów ani numerów telefonu.</p>
 <h2>Zapisy do Beta testów</h2>
 <p>Na stronie studia BananaJama Games można dobrowolnie zgłosić się do testów. Zapisujemy wtedy nick, platformę (Android, iOS albo PC), język strony, datę i – jeśli go podasz – kontakt. Używamy ich wyłącznie do zaproszeń na testy, na podstawie zgody (art. 6 ust. 1 lit. a RODO), którą można w każdej chwili wycofać. Zgłoszenia usuwamy po zakończeniu testów albo wcześniej na prośbę. Osoby poniżej 14 lat prosimy o podanie kontaktu rodzica, za jego zgodą.</p>
+<h2>Formularz kontaktowy na stronie</h2>
+<p>Gdy piszesz do nas przez formularz na tej stronie albo na stronie studia, podajesz imię lub nick, adres e-mail, temat i treść wiadomości (do 1000 znaków). Używamy ich wyłącznie do odpowiedzi. Wiadomość dostarcza na naszą skrzynkę usługa Web3Forms. Gdy nie jest ona dostępna, wiadomość zapisujemy w bazie Google Firebase w Belgii, gdzie widzi ją tylko twórca gry. Przed automatami chroni nas Cloudflare Turnstile, które ładuje się dopiero, gdy zaczniesz wypełniać formularz, i otrzymuje wtedy adres IP oraz dane techniczne przeglądarki. Dostawcy ci mogą przetwarzać dane poza UE. W przeglądarce zapisujemy tylko godzinę ostatniej wysyłki, żeby formularz nie wysłał się kilka razy. Osoby poniżej 14 lat prosimy, żeby napisał za nie rodzic.</p>
 <h2>Cel i podstawa prawna</h2>
 <p>Dane konta są potrzebne do działania gry na różnych urządzeniach (art. 6 ust. 1 lit. b RODO). Obsługa zgłoszeń, tabela wyników i ochrona przed nadużyciami opierają się na prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). W Austrii dziecko może samodzielnie wyrazić zgodę na usługi internetowe od 14. roku życia (§ 4 ust. 4 DSG). Konto młodszego dziecka powinien założyć rodzic lub opiekun albo powinno to nastąpić za jego zgodą.</p>
 <h2>Gdzie są dane i kto je przetwarza</h2>
 <p>Dane gry przechowuje Google Firebase Realtime Database w regionie europe-west1 (Belgia). Wersję przeglądarkową oraz tę stronę udostępnia GitHub Pages. Przy każdym połączeniu dostawcy ci otrzymują ze względów technicznych adres IP; my go nie zapisujemy w bazie gry. Przetwarzanie przez Google i GitHub może obejmować USA; odbywa się na zasadach opisanych przez tych dostawców, w tym na podstawie Ram Ochrony Danych UE–USA lub standardowych klauzul umownych.</p>
 <h2>Jak długo przechowujemy dane</h2>
-<p>Dane konta przechowujemy do chwili jego usunięcia. Wiadomości z formularza usuwamy, gdy nie są już potrzebne do obsługi zgłoszenia.</p>
+<p>Dane konta przechowujemy do chwili jego usunięcia. Wiadomości z obu formularzy usuwamy, gdy nie są już potrzebne do obsługi zgłoszenia.</p>
 <h2>Usuwanie konta</h2>
-<p>W grze wybierz „Dla Rodziców”, rozwiąż zadanie i naciśnij „Usuń moje konto”. Usuwane są nick, skrót hasła, strój, postępy, trofea, wyniki, dane techniczne i informacja o pakietach. W Kronice Pucharu nick jest zastępowany napisem „Dawny gracz”. Nick zapisany przy wykorzystanym kodzie VIP usuwamy osobno, przy najbliższym przeglądzie kodów. Kto nie pamięta hasła, może poprosić o pomoc przez formularz w grze lub e-mailem.</p>
+<p>W grze wybierz „Dla Rodziców”, rozwiąż zadanie i naciśnij „Usuń moje konto”. Usuwane są nick, skrót hasła, strój, postępy, trofea, wyniki, dane techniczne i informacja o pakietach. W Kronice Pucharu nick jest zastępowany napisem „Dawny gracz”. Nick zapisany przy wykorzystanym kodzie VIP usuwamy osobno, przy najbliższym przeglądzie kodów. Kto nie pamięta hasła, może poprosić o pomoc przez formularz w grze albo na tej stronie.</p>
 <h2>Twoje prawa</h2>
 <p>Gracz i jego opiekun prawny mają prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, a także prawo sprzeciwu. Można też złożyć skargę do organu nadzorczego: Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Wiedeń, www.dsb.gv.at.</p>
 <h2>Zmiany</h2>
 <p>Jeśli zmieni się sposób przetwarzania danych, zaktualizujemy tę stronę i datę na jej początku.</p>
 <div class="kontakt"><h2>Kontakt (Anbieterkennzeichnung)</h2>
 <p>Za grę i przetwarzanie danych odpowiada twórca gry „Luna &amp; Figaro: Wspaniałe Przygody” – osoba prywatna, Austria.</p>
-<p><button type="button" class="mail">Pokaż adres e-mail</button></p>
-<noscript><p>Aby zobaczyć adres e-mail, włącz JavaScript albo skorzystaj z formularza w grze.</p></noscript></div>
+<p><button type="button" class="napisz">Napisz do nas</button></p>
+<noscript><p>Formularz wymaga włączonej obsługi JavaScript. Możesz też napisać z gry, w oknie „Dla Rodziców”.</p></noscript></div>
 <footer>© 2026 Mateusz Kloczkowski. Wszelkie prawa zastrzeżone. Kopiowanie, modyfikowanie lub rozpowszechnianie gry, grafik i dźwięków bez zgody autora jest zabronione.</footer>
 </section>
 <section id="de" lang="de">
@@ -104,22 +111,24 @@ footer{margin-top:2em;padding-top:1em;border-top:2px solid #ecd6b0;color:#6d5745
 <p>Das Formular ist durch eine Elternschranke geschützt. Gespeichert werden: Kategorie, Spitzname, Nachricht (bis 250 Zeichen), Datum, Spielversion, Gerätetyp und das zuletzt gespielte Level. Wir verwenden diese Daten ausschließlich, um die Anfrage zu beantworten und das Problem zu lösen. Bitte keine Nachnamen, Adressen oder Telefonnummern angeben.</p>
 <h2>Anmeldung zum Betatest</h2>
 <p>Auf der Website des Studios BananaJama Games kann man sich freiwillig zum Test anmelden. Dabei speichern wir Spitzname, Plattform (Android, iOS oder PC), Sprache der Seite, Datum und – falls angegeben – einen Kontakt. Wir nutzen diese Daten ausschließlich für Testeinladungen, auf Grundlage der Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die jederzeit widerrufen werden kann. Anmeldungen löschen wir nach dem Ende der Tests oder auf Wunsch früher. Unter 14-Jährige bitten wir, mit Erlaubnis den Kontakt der Eltern anzugeben.</p>
+<h2>Kontaktformular auf der Website</h2>
+<p>Wenn du uns über das Formular auf dieser Seite oder auf der Studio-Website schreibst, gibst du Namen oder Spitznamen, E-Mail-Adresse, Thema und Nachricht (bis 1000 Zeichen) an. Wir nutzen diese Daten ausschließlich für die Antwort. Der Dienst Web3Forms stellt die Nachricht an unser Postfach zu. Ist er nicht erreichbar, speichern wir die Nachricht in der Datenbank Google Firebase in Belgien, wo nur der Entwickler des Spiels sie sieht. Vor automatischen Einsendungen schützt Cloudflare Turnstile. Es wird erst geladen, wenn du das Formular ausfüllst, und erhält dann die IP-Adresse und technische Browserdaten. Diese Anbieter können Daten außerhalb der EU verarbeiten. Im Browser speichern wir nur die Uhrzeit der letzten Einsendung, damit das Formular nicht mehrfach gesendet wird. Unter 14-Jährige bitten wir, einen Elternteil schreiben zu lassen.</p>
 <h2>Zweck und Rechtsgrundlage</h2>
 <p>Die Kontodaten sind nötig, damit das Spiel auf mehreren Geräten funktioniert (Art. 6 Abs. 1 lit. b DSGVO). Die Bearbeitung von Anfragen, die Bestenliste und der Schutz vor Missbrauch beruhen auf berechtigtem Interesse (Art. 6 Abs. 1 lit. f DSGVO). In Österreich können Kinder ab 14 Jahren selbst in Online-Dienste einwilligen (§ 4 Abs. 4 DSG). Für jüngere Kinder sollte ein Elternteil das Konto anlegen oder dem zustimmen.</p>
 <h2>Wo die Daten liegen und wer sie verarbeitet</h2>
 <p>Die Spieldaten liegen in der Google Firebase Realtime Database in der Region europe-west1 (Belgien). Die Browserversion und diese Seite werden über GitHub Pages bereitgestellt. Bei jeder Verbindung erhalten diese Anbieter aus technischen Gründen die IP-Adresse; wir speichern sie nicht in der Spieldatenbank. Die Verarbeitung durch Google und GitHub kann auch in den USA erfolgen, und zwar nach den Bedingungen dieser Anbieter, u. a. auf Grundlage des EU-US Data Privacy Framework oder von Standardvertragsklauseln.</p>
 <h2>Speicherdauer</h2>
-<p>Kontodaten speichern wir, bis das Konto gelöscht wird. Nachrichten aus dem Formular löschen wir, sobald sie für die Bearbeitung nicht mehr gebraucht werden.</p>
+<p>Kontodaten speichern wir, bis das Konto gelöscht wird. Nachrichten aus beiden Formularen löschen wir, sobald sie für die Bearbeitung nicht mehr gebraucht werden.</p>
 <h2>Konto löschen</h2>
-<p>Im Spiel „Für Eltern“ wählen, die Aufgabe lösen und auf „Mein Konto löschen“ tippen. Gelöscht werden Spitzname, Passwort-Hash, Outfit, Fortschritt, Trophäen, Ergebnisse, technische Daten und die Information über Pakete. In der Pokal-Chronik wird der Spitzname durch „Dawny gracz“ (ehemaliger Spieler) ersetzt. Der bei einem eingelösten VIP-Code vermerkte Spitzname wird gesondert bei der nächsten Durchsicht der Codes entfernt. Wer das Passwort vergessen hat, kann über das Formular im Spiel oder per E-Mail um Hilfe bitten.</p>
+<p>Im Spiel „Für Eltern“ wählen, die Aufgabe lösen und auf „Mein Konto löschen“ tippen. Gelöscht werden Spitzname, Passwort-Hash, Outfit, Fortschritt, Trophäen, Ergebnisse, technische Daten und die Information über Pakete. In der Pokal-Chronik wird der Spitzname durch „Dawny gracz“ (ehemaliger Spieler) ersetzt. Der bei einem eingelösten VIP-Code vermerkte Spitzname wird gesondert bei der nächsten Durchsicht der Codes entfernt. Wer das Passwort vergessen hat, kann über das Formular im Spiel oder auf dieser Seite um Hilfe bitten.</p>
 <h2>Deine Rechte</h2>
 <p>Spielerinnen, Spieler und ihre Erziehungsberechtigten haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Beschwerden sind bei der Aufsichtsbehörde möglich: Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, www.dsb.gv.at.</p>
 <h2>Änderungen</h2>
 <p>Wenn sich die Datenverarbeitung ändert, aktualisieren wir diese Seite und das Datum am Anfang.</p>
 <div class="kontakt"><h2>Anbieterkennzeichnung / Kontakt</h2>
 <p>Verantwortlich für das Spiel und die Datenverarbeitung ist der Entwickler von „Luna &amp; Figaro: Wunderbare Abenteuer“ – Privatperson, Österreich.</p>
-<p><button type="button" class="mail">E-Mail-Adresse anzeigen</button></p>
-<noscript><p>Um die E-Mail-Adresse zu sehen, aktiviere bitte JavaScript oder nutze das Formular im Spiel.</p></noscript></div>
+<p><button type="button" class="napisz">Schreib uns</button></p>
+<noscript><p>Das Formular benötigt JavaScript. Du kannst uns auch aus dem Spiel schreiben, im Fenster „Für Eltern“.</p></noscript></div>
 <footer>© 2026 Mateusz Kloczkowski. Alle Rechte vorbehalten. Das Kopieren, Verändern oder Verbreiten des Spiels, der Grafiken und Sounds ohne Genehmigung des Autors ist untersagt.</footer>
 </section>
 <section id="en" lang="en">
@@ -149,25 +158,30 @@ footer{margin-top:2em;padding-top:1em;border-top:2px solid #ecd6b0;color:#6d5745
 <p>The form is protected by a parental gate. It stores: category, nickname, message (up to 250 characters), date, game version, device type and the last level played. We use this data only to answer the request and solve the problem. Please do not include surnames, addresses or phone numbers.</p>
 <h2>Beta test sign-ups</h2>
 <p>On the BananaJama Games studio website you can volunteer for tests. We then store your nickname, platform (Android, iOS or PC), page language, the date and, if you give one, a contact. We use them solely for test invitations, based on your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. We delete sign-ups when the tests end, or sooner on request. If you are under 14, please give a parent’s contact, with their permission.</p>
+<h2>Contact form on the website</h2>
+<p>When you write to us using the form on this page or on the studio website, you give a name or nickname, an e-mail address, a topic and a message (up to 1000 characters). We use them solely to reply. The Web3Forms service delivers the message to our inbox. If it is unavailable, we store the message in a Google Firebase database in Belgium, where only the developer of the game can see it. Cloudflare Turnstile protects the form against bots. It loads only once you start filling in the form and then receives your IP address and technical browser data. These providers may process data outside the EU. In your browser we store only the time of the last submission, so the form is not sent several times. If you are under 14, please ask a parent to write for you.</p>
 <h2>Purpose and legal basis</h2>
 <p>Account data is needed to make the game work across devices (Art. 6(1)(b) GDPR). Handling requests, the leaderboard and protection against abuse are based on legitimate interest (Art. 6(1)(f) GDPR). In Austria, children can consent to online services themselves from the age of 14 (Section 4(4) DSG). For younger children, a parent or guardian should create the account or agree to it.</p>
 <h2>Where data is kept and who processes it</h2>
 <p>Game data is stored in Google Firebase Realtime Database in the europe-west1 region (Belgium). The browser version and this page are served by GitHub Pages. For technical reasons these providers receive the IP address with every connection; we do not store it in the game database. Processing by Google and GitHub may include the USA and takes place under those providers’ terms, including the EU–US Data Privacy Framework or standard contractual clauses.</p>
 <h2>How long we keep data</h2>
-<p>Account data is kept until the account is deleted. Messages from the form are deleted when they are no longer needed to handle the request.</p>
+<p>Account data is kept until the account is deleted. Messages from both forms are deleted when they are no longer needed to handle the request.</p>
 <h2>Deleting an account</h2>
-<p>In the game choose “For Parents”, solve the task and press “Delete my account”. This removes the nickname, password hash, outfit, progress, trophies, scores, technical data and pack information. In the Cup Chronicle the nickname is replaced with “Dawny gracz” (former player). The nickname noted next to a redeemed VIP code is removed separately, the next time codes are reviewed. Anyone who has forgotten the password can ask for help through the form in the game or by e-mail.</p>
+<p>In the game choose “For Parents”, solve the task and press “Delete my account”. This removes the nickname, password hash, outfit, progress, trophies, scores, technical data and pack information. In the Cup Chronicle the nickname is replaced with “Dawny gracz” (former player). The nickname noted next to a redeemed VIP code is removed separately, the next time codes are reviewed. Anyone who has forgotten the password can ask for help through the form in the game or on this page.</p>
 <h2>Your rights</h2>
 <p>Players and their legal guardians have the right to access, rectify, erase, restrict and port their data, and to object to processing. Complaints can be made to the supervisory authority: Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna, www.dsb.gv.at.</p>
 <h2>Changes</h2>
 <p>If the way we process data changes, we will update this page and the date at the top.</p>
 <div class="kontakt"><h2>Contact (Anbieterkennzeichnung)</h2>
 <p>The game and its data processing are the responsibility of the creator of “Luna &amp; Figaro: Wonderful Adventures” – a private individual, Austria.</p>
-<p><button type="button" class="mail">Show e-mail address</button></p>
-<noscript><p>To see the e-mail address, enable JavaScript or use the form in the game.</p></noscript></div>
+<p><button type="button" class="napisz">Write to us</button></p>
+<noscript><p>The form needs JavaScript. You can also write from the game, in the “For Parents” window.</p></noscript></div>
 <footer>© 2026 Mateusz Kloczkowski. All rights reserved. Copying, modifying, or distributing the game, graphics, or audio without the author&#x27;s permission is prohibited.</footer>
 </section>
 </main>
+<dialog id="okno" aria-labelledby="okno-t"><div class="gora"><h2 id="okno-t"></h2><button type="button" id="zamknij">×</button></div><div id="formularz-kontaktowy"></div></dialog>
+<script src="/kontakt-klucze.js"></script>
+<script src="/kontakt.js"></script>
 <script>
 (function(){
   var j=['pl','de','en'],d=document;
@@ -184,14 +198,22 @@ footer{margin-top:2em;padding-top:1em;border-top:2px solid #ecd6b0;color:#6d5745
     scrollTo(0,0);
   }
   addEventListener('hashchange',pokaz);pokaz();
-  // Adres powstaje dopiero po kliknięciu, żeby nie znalazły go automaty zbierające e-maile.
-  var c=['mat','eusz','kloc','zkow','ski'],s=['gm','ail'],t=['c','om'];
-  d.querySelectorAll('.mail').forEach(function(b){
+  // Formularz kontaktowy leży na stronie studia (ta sama domena). Adresu odbiorcy nie ma w kodzie.
+  var okno=d.getElementById('okno'),wstawiony=false,brak={pl:'Formularz się nie wczytał. Odśwież stronę albo napisz z gry, w oknie „Dla Rodziców”.',de:'Das Formular wurde nicht geladen. Lade die Seite neu oder schreib aus dem Spiel, im Fenster „Für Eltern“.',en:'The form did not load. Reload the page or write from the game, in the “For Parents” window.'};
+  d.querySelectorAll('.napisz').forEach(function(b){
     b.addEventListener('click',function(){
-      var m=c.join('')+String.fromCharCode(64)+s.join('')+String.fromCharCode(46)+t.join(''),a=d.createElement('a');
-      a.href='mail'+'to:'+m;a.textContent=m;b.replaceWith(a);a.focus();
+      var k=d.documentElement.lang,miejsce=d.getElementById('formularz-kontaktowy');
+      d.getElementById('okno-t').textContent={pl:'Napisz do nas',de:'Schreib uns',en:'Write to us'}[k];
+      d.getElementById('zamknij').setAttribute('aria-label',{pl:'Zamknij',de:'Schließen',en:'Close'}[k]);
+      if(!window.Kontakt)miejsce.textContent=brak[k];
+      else if(wstawiony)Kontakt.jezyk(k);
+      else{Kontakt.wstaw(miejsce,k);wstawiony=true;}
+      okno.showModal();
     });
   });
+  d.getElementById('zamknij').addEventListener('click',function(){okno.close();});
+  // Link do polityki w formularzu prowadzi na tę samą stronę, więc po prostu zamyka okno.
+  okno.addEventListener('click',function(e){if(e.target===okno||e.target.closest('.kf-pryw')){if(e.target!==okno)e.preventDefault();okno.close();}});
 })();
 </script>
 </body>
