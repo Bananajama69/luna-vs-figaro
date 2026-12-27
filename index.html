@@ -10,6 +10,29 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffc070">
 <title>Luna & Figaro: Wspaniałe Przygody</title>
+<meta name="description" content="Gra 3D w przeglądarce dla dzieci i rodzin. Golden retrieverka Luna i kot Figaro ścigają się o smaczki: 17 poziomów i wyścigi online dla 2 graczy, bez reklam.">
+<meta name="keywords" content="Luna i Figaro, Luna &amp; Figaro, gra dla dzieci, gra 3D, gra w przeglądarce, wyścigi online dla 2 graczy, gra o psie i kocie, Browserspiel für Kinder, Hund und Katze Spiel, Online-Rennen zu zweit, browser game for kids, dog and cat game, 2 player online racing">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bananajamagames.com/luna-vs-figaro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BananaJama Games">
+<meta property="og:url" content="https://bananajamagames.com/luna-vs-figaro/">
+<meta property="og:title" content="Luna &amp; Figaro: Wspaniałe Przygody">
+<meta property="og:description" content="Gra 3D w przeglądarce dla dzieci i rodzin. Golden retrieverka Luna i kot Figaro ścigają się o smaczki: 17 poziomów i wyścigi online dla 2 graczy, bez reklam.">
+<meta property="og:image" content="https://bananajamagames.com/grafika/og-gra.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden retrieverka Luna i czarno-biały kot Figaro na okładce gry">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Luna &amp; Figaro: Wspaniałe Przygody">
+<meta name="twitter:description" content="Gra 3D w przeglądarce dla dzieci i rodzin. Golden retrieverka Luna i kot Figaro ścigają się o smaczki: 17 poziomów i wyścigi online dla 2 graczy, bez reklam.">
+<meta name="twitter:image" content="https://bananajamagames.com/grafika/og-gra.jpg">
+<meta name="twitter:image:alt" content="Golden retrieverka Luna i czarno-biały kot Figaro na okładce gry">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":[{"@language":"pl","@value":"Luna & Figaro: Wspaniałe Przygody"},{"@language":"de","@value":"Luna & Figaro: Wunderbare Abenteuer"},{"@language":"en","@value":"Luna & Figaro: Wonderful Adventures"}],"description":[{"@language":"pl","@value":"Gra 3D w przeglądarce dla dzieci i rodzin. Golden retrieverka Luna i kot Figaro ścigają się o smaczki: 17 poziomów i wyścigi online dla 2 graczy, bez reklam."},{"@language":"de","@value":"3D-Browserspiel für Kinder und Familien. Golden Retriever Luna und Kater Figaro laufen um Leckerlis: 17 Level und Online-Rennen zu zweit, ohne Werbung."},{"@language":"en","@value":"A 3D browser game for kids and families. Luna the golden retriever and Figaro the cat race for treats: 17 levels and online races for 2, with no ads."}],"url":"https://bananajamagames.com/luna-vs-figaro/","image":"https://bananajamagames.com/grafika/og-gra.jpg","inLanguage":["pl","de","en"],"genre":["Adventure","Racing"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","playMode":["SinglePlayer","MultiPlayer"],"publisher":{"@type":"Organization","@id":"https://bananajamagames.com/#studio","name":"BananaJama Games","url":"https://bananajamagames.com/","logo":"https://bananajamagames.com/grafika/ikona-180.png"}}</script>
 <style>
 html, body { margin: 0; padding: 0; height: 100%; height: 100svh; height: 100dvh; overflow: hidden; background: #ffe0a8; overscroll-behavior: none; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 #canvas { display: block; position: fixed !important; top: 0 !important; left: 0 !important; touch-action: none; }
@@ -57,9 +80,9 @@ html.przewin body { height: calc(100dvh + 2px); }
 <script>
 (function () {
 	const TEKSTY = {
-		pl: ['Luna & Figaro: Wspaniałe Przygody', 'Ładowanie…', 'Obróć ekran poziomo dla lepszych wrażeń!', 'Nie udało się uruchomić gry. Odśwież stronę albo użyj nowszej przeglądarki.', 'Chcesz pełny ekran bez pasków? Stuknij Udostępnij, a potem „Dodaj do ekranu początkowego”.'],
-		de: ['Luna & Figaro: Wunderbare Abenteuer', 'Wird geladen…', 'Drehe dein Gerät quer für ein besseres Spielerlebnis!', 'Das Spiel konnte nicht gestartet werden. Lade die Seite neu oder nutze einen neueren Browser.', 'Vollbild ohne Leisten? Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.'],
-		en: ['Luna & Figaro: Wonderful Adventures', 'Loading…', 'Rotate your device to landscape for the best experience!', 'The game could not start. Reload the page or use a newer browser.', 'Want full screen without bars? Tap Share, then “Add to Home Screen”.'],
+		pl: ['Luna & Figaro: Wspaniałe Przygody', 'Ładowanie…', 'Obróć ekran poziomo dla lepszych wrażeń!', 'Nie udało się uruchomić gry. Odśwież stronę albo użyj nowszej przeglądarki.', 'Chcesz pełny ekran bez pasków? Stuknij Udostępnij, a potem „Dodaj do ekranu początkowego”.', 'Gra 3D w przeglądarce dla dzieci i rodzin. Golden retrieverka Luna i kot Figaro ścigają się o smaczki: 17 poziomów i wyścigi online dla 2 graczy, bez reklam.'],
+		de: ['Luna & Figaro: Wunderbare Abenteuer', 'Wird geladen…', 'Drehe dein Gerät quer für ein besseres Spielerlebnis!', 'Das Spiel konnte nicht gestartet werden. Lade die Seite neu oder nutze einen neueren Browser.', 'Vollbild ohne Leisten? Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.', '3D-Browserspiel für Kinder und Familien. Golden Retriever Luna und Kater Figaro laufen um Leckerlis: 17 Level und Online-Rennen zu zweit, ohne Werbung.'],
+		en: ['Luna & Figaro: Wonderful Adventures', 'Loading…', 'Rotate your device to landscape for the best experience!', 'The game could not start. Reload the page or use a newer browser.', 'Want full screen without bars? Tap Share, then “Add to Home Screen”.', 'A 3D browser game for kids and families. Luna the golden retriever and Figaro the cat race for treats: 17 levels and online races for 2, with no ads.'],
 	};
 	const $ = (id) => document.getElementById(id);
 	let jezyk = 'pl';
@@ -69,6 +92,7 @@ html.przewin body { height: calc(100dvh + 2px); }
 		jezyk = j;
 		document.documentElement.lang = j;
 		document.title = TEKSTY[j][0];
+		document.querySelector('meta[name=description]').content = TEKSTY[j][5];
 		if ($('tytul')) {
 			$('tytul').textContent = TEKSTY[j][0].replace(': ', ':\n');
 			$('napis').textContent = TEKSTY[j][1];
