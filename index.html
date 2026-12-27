@@ -117,6 +117,46 @@ html.przewin body { height: calc(100dvh + 2px); }
 		});
 	}
 
+	// --- równy zegar klatek ---
+	// Ekran pokazuje klatki w równych odstępach, ale przeglądarka budzi grę raz wcześniej, raz później,
+	// a Safari dodatkowo zaokrągla czas do 1 ms. Gra liczyła z tego ruch, więc postać robiła raz krótszy,
+	// raz dłuższy krok. Tutaj w trakcie klatki podajemy silnikowi czas wyrównany do rytmu ekranu.
+	const klatka = window.requestAnimationFrame.bind(window), zegar = performance.now.bind(performance);
+	let rytm = 1000 / 60, rowny = 0, ostatni = 0, przesuniecie = null, odstepy = [];
+	const wyrownaj = (t) => {
+		const d = t - ostatni;
+		ostatni = t;
+		if (!(d > 0)) return;
+		if (d > 250 || !rowny) { rowny = Math.max(t, rowny); odstepy = []; return; }
+		odstepy.push(d);
+		if (odstepy.length > 40) odstepy.shift();
+		if (odstepy.length > 12) {
+			// Ekran 60, 90 albo 120 Hz: rytm to średnia z typowych odstępów.
+			const srodek = [...odstepy].sort((a, b) => a - b)[odstepy.length >> 1];
+			const typowe = odstepy.filter((x) => Math.abs(x - srodek) < srodek * 0.3);
+			rytm = typowe.reduce((a, b) => a + b, 0) / typowe.length;
+		}
+		// Zwykle mija jeden takt, nawet gdy przeglądarka obudziła grę pół klatki za późno: następną budzi
+		// wtedy wcześniej. Dopiero opóźnienie o prawie cały takt oznacza zgubioną klatkę.
+		rowny += rytm;
+		let blad = t - rowny;
+		if (blad > rytm * 0.75) {
+			rowny += Math.round(blad / rytm) * rytm;
+			blad = t - rowny;
+		}
+		rowny += blad * (Math.abs(blad) > rytm * 0.75 ? 0.3 : 0.05);
+	};
+	let ostatniaKlatka = -1;
+	window.requestAnimationFrame = (f) => klatka((t) => {
+		// Kilka funkcji w tej samej klatce dostaje ten sam czas.
+		if (t !== ostatniaKlatka) { ostatniaKlatka = t; const bylo = rowny; wyrownaj(t); rowny = Math.max(rowny, bylo); }
+		przesuniecie = rowny - zegar();
+		try { f(t); } finally { przesuniecie = null; }
+	});
+	// Zegar nigdy się nie cofa, także na styku czasu wyrównanego i prawdziwego.
+	let podany = 0;
+	performance.now = () => (podany = Math.max(podany, zegar() + (przesuniecie ?? 0)));
+
 	// --- iPhone i iPad ---
 	const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 	// Gra otwarta ikoną z ekranu początkowego: paski przeglądarki już nie istnieją.
@@ -193,7 +233,7 @@ html.przewin body { height: calc(100dvh + 2px); }
 		$('blad').style.display = 'block';
 		$('blad').textContent = TEKSTY[jezyk][3];
 	};
-	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13732868,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13742596,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 	GODOT_CONFIG.canvas = $('canvas');
 	const brakuje = Engine.getMissingFeatures({ threads: false });
 	if (brakuje.length) {
