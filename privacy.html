@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luna &amp; Figaro: Wspaniałe Przygody – Polityka prywatności / Datenschutz / Privacy</title>
-<link rel="stylesheet" href="/kontakt.css">
+<link rel="stylesheet" href="/kontakt.css?v=73">
 <style>
 :root{--krem:#fff8ea;--braz:#4a3728;--pom:#b5520f;--ram:#e8792b}
 *{box-sizing:border-box}
@@ -26,10 +26,8 @@ button{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:14p
 footer{margin-top:2em;padding-top:1em;border-top:2px solid #ecd6b0;color:#6d5745;font-size:.9rem;line-height:1.5}
 .kontakt a{color:var(--pom);font-weight:700;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #1f5fae;outline-offset:3px}
-dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(20px,4vw,36px);overflow:auto;border:1px solid rgba(255,248,234,.25);border-radius:28px;background:linear-gradient(150deg,rgba(38,84,66,.94),rgba(13,39,31,.96));color:var(--krem);box-shadow:0 30px 80px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.gora{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.gora h2{margin:0;font-size:1.7rem}
-#zamknij{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:rgba(255,248,234,.14);font-size:26px;line-height:1}
+#formularz{max-width:46rem;margin:0 auto 24px;padding:clamp(20px,5vw,44px);border-radius:26px;background:linear-gradient(150deg,#265442,#0d271f);color:var(--krem);scroll-margin-top:84px}
+#formularz h2{margin:0 0 20px;font-size:1.7rem}
 .js section{display:none}
 .js section.widac{display:block}
 </style>
@@ -65,7 +63,7 @@ dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);
 <h2>Zapisy do Beta testów</h2>
 <p>Na stronie studia BananaJama Games można dobrowolnie zgłosić się do testów. Zapisujemy wtedy nick, platformę (Android, iOS albo PC), język strony, datę i – jeśli go podasz – kontakt. Używamy ich wyłącznie do zaproszeń na testy, na podstawie zgody (art. 6 ust. 1 lit. a RODO), którą można w każdej chwili wycofać. Zgłoszenia usuwamy po zakończeniu testów albo wcześniej na prośbę. Osoby poniżej 14 lat prosimy o podanie kontaktu rodzica, za jego zgodą.</p>
 <h2>Formularz kontaktowy na stronie</h2>
-<p>Gdy piszesz do nas przez formularz na tej stronie albo na stronie studia, podajesz imię lub nick, adres e-mail, temat i treść wiadomości (do 1000 znaków). Używamy ich wyłącznie do odpowiedzi. Wiadomość dostarcza na naszą skrzynkę usługa Web3Forms. Gdy nie jest ona dostępna, wiadomość zapisujemy w bazie Google Firebase w Belgii, gdzie widzi ją tylko twórca gry. Przed automatami chroni nas Cloudflare Turnstile, które ładuje się dopiero, gdy zaczniesz wypełniać formularz, i otrzymuje wtedy adres IP oraz dane techniczne przeglądarki. Dostawcy ci mogą przetwarzać dane poza UE. W przeglądarce zapisujemy tylko godzinę ostatniej wysyłki, żeby formularz nie wysłał się kilka razy. Osoby poniżej 14 lat prosimy, żeby napisał za nie rodzic.</p>
+<p>Gdy piszesz do nas przez formularz na tej stronie albo na stronie studia, podajesz imię lub nick, adres e-mail, temat i treść wiadomości (do 1000 znaków). Używamy ich wyłącznie do odpowiedzi. Wiadomość dostarcza na naszą skrzynkę usługa Web3Forms. Gdy nie jest ona dostępna, wiadomość zapisujemy w bazie Google Firebase w Belgii, gdzie widzi ją tylko twórca gry. Przed automatami chroni nas Cloudflare Turnstile, które ładuje się dopiero, gdy zaczniesz wypełniać formularz, i otrzymuje wtedy adres IP oraz dane techniczne przeglądarki. Gdy Turnstile nie może się wczytać, zamiast niego pokazujemy proste dodawanie. Dostawcy ci mogą przetwarzać dane poza UE. W przeglądarce zapisujemy tylko godzinę ostatniej wysyłki, żeby formularz nie wysłał się kilka razy. Osoby poniżej 14 lat prosimy, żeby napisał za nie rodzic.</p>
 <h2>Cel i podstawa prawna</h2>
 <p>Dane konta są potrzebne do działania gry na różnych urządzeniach (art. 6 ust. 1 lit. b RODO). Obsługa zgłoszeń, tabela wyników i ochrona przed nadużyciami opierają się na prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). W Austrii dziecko może samodzielnie wyrazić zgodę na usługi internetowe od 14. roku życia (§ 4 ust. 4 DSG). Konto młodszego dziecka powinien założyć rodzic lub opiekun albo powinno to nastąpić za jego zgodą.</p>
 <h2>Gdzie są dane i kto je przetwarza</h2>
@@ -112,7 +110,7 @@ dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);
 <h2>Anmeldung zum Betatest</h2>
 <p>Auf der Website des Studios BananaJama Games kann man sich freiwillig zum Test anmelden. Dabei speichern wir Spitzname, Plattform (Android, iOS oder PC), Sprache der Seite, Datum und – falls angegeben – einen Kontakt. Wir nutzen diese Daten ausschließlich für Testeinladungen, auf Grundlage der Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die jederzeit widerrufen werden kann. Anmeldungen löschen wir nach dem Ende der Tests oder auf Wunsch früher. Unter 14-Jährige bitten wir, mit Erlaubnis den Kontakt der Eltern anzugeben.</p>
 <h2>Kontaktformular auf der Website</h2>
-<p>Wenn du uns über das Formular auf dieser Seite oder auf der Studio-Website schreibst, gibst du Namen oder Spitznamen, E-Mail-Adresse, Thema und Nachricht (bis 1000 Zeichen) an. Wir nutzen diese Daten ausschließlich für die Antwort. Der Dienst Web3Forms stellt die Nachricht an unser Postfach zu. Ist er nicht erreichbar, speichern wir die Nachricht in der Datenbank Google Firebase in Belgien, wo nur der Entwickler des Spiels sie sieht. Vor automatischen Einsendungen schützt Cloudflare Turnstile. Es wird erst geladen, wenn du das Formular ausfüllst, und erhält dann die IP-Adresse und technische Browserdaten. Diese Anbieter können Daten außerhalb der EU verarbeiten. Im Browser speichern wir nur die Uhrzeit der letzten Einsendung, damit das Formular nicht mehrfach gesendet wird. Unter 14-Jährige bitten wir, einen Elternteil schreiben zu lassen.</p>
+<p>Wenn du uns über das Formular auf dieser Seite oder auf der Studio-Website schreibst, gibst du Namen oder Spitznamen, E-Mail-Adresse, Thema und Nachricht (bis 1000 Zeichen) an. Wir nutzen diese Daten ausschließlich für die Antwort. Der Dienst Web3Forms stellt die Nachricht an unser Postfach zu. Ist er nicht erreichbar, speichern wir die Nachricht in der Datenbank Google Firebase in Belgien, wo nur der Entwickler des Spiels sie sieht. Vor automatischen Einsendungen schützt Cloudflare Turnstile. Es wird erst geladen, wenn du das Formular ausfüllst, und erhält dann die IP-Adresse und technische Browserdaten. Kann Turnstile nicht geladen werden, zeigen wir stattdessen eine einfache Rechenaufgabe. Diese Anbieter können Daten außerhalb der EU verarbeiten. Im Browser speichern wir nur die Uhrzeit der letzten Einsendung, damit das Formular nicht mehrfach gesendet wird. Unter 14-Jährige bitten wir, einen Elternteil schreiben zu lassen.</p>
 <h2>Zweck und Rechtsgrundlage</h2>
 <p>Die Kontodaten sind nötig, damit das Spiel auf mehreren Geräten funktioniert (Art. 6 Abs. 1 lit. b DSGVO). Die Bearbeitung von Anfragen, die Bestenliste und der Schutz vor Missbrauch beruhen auf berechtigtem Interesse (Art. 6 Abs. 1 lit. f DSGVO). In Österreich können Kinder ab 14 Jahren selbst in Online-Dienste einwilligen (§ 4 Abs. 4 DSG). Für jüngere Kinder sollte ein Elternteil das Konto anlegen oder dem zustimmen.</p>
 <h2>Wo die Daten liegen und wer sie verarbeitet</h2>
@@ -159,7 +157,7 @@ dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);
 <h2>Beta test sign-ups</h2>
 <p>On the BananaJama Games studio website you can volunteer for tests. We then store your nickname, platform (Android, iOS or PC), page language, the date and, if you give one, a contact. We use them solely for test invitations, based on your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. We delete sign-ups when the tests end, or sooner on request. If you are under 14, please give a parent’s contact, with their permission.</p>
 <h2>Contact form on the website</h2>
-<p>When you write to us using the form on this page or on the studio website, you give a name or nickname, an e-mail address, a topic and a message (up to 1000 characters). We use them solely to reply. The Web3Forms service delivers the message to our inbox. If it is unavailable, we store the message in a Google Firebase database in Belgium, where only the developer of the game can see it. Cloudflare Turnstile protects the form against bots. It loads only once you start filling in the form and then receives your IP address and technical browser data. These providers may process data outside the EU. In your browser we store only the time of the last submission, so the form is not sent several times. If you are under 14, please ask a parent to write for you.</p>
+<p>When you write to us using the form on this page or on the studio website, you give a name or nickname, an e-mail address, a topic and a message (up to 1000 characters). We use them solely to reply. The Web3Forms service delivers the message to our inbox. If it is unavailable, we store the message in a Google Firebase database in Belgium, where only the developer of the game can see it. Cloudflare Turnstile protects the form against bots. It loads only once you start filling in the form and then receives your IP address and technical browser data. If Turnstile cannot load, we show a simple sum instead. These providers may process data outside the EU. In your browser we store only the time of the last submission, so the form is not sent several times. If you are under 14, please ask a parent to write for you.</p>
 <h2>Purpose and legal basis</h2>
 <p>Account data is needed to make the game work across devices (Art. 6(1)(b) GDPR). Handling requests, the leaderboard and protection against abuse are based on legitimate interest (Art. 6(1)(f) GDPR). In Austria, children can consent to online services themselves from the age of 14 (Section 4(4) DSG). For younger children, a parent or guardian should create the account or agree to it.</p>
 <h2>Where data is kept and who processes it</h2>
@@ -179,9 +177,9 @@ dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);
 <footer>© 2026 Mateusz Kloczkowski. All rights reserved. Copying, modifying, or distributing the game, graphics, or audio without the author&#x27;s permission is prohibited.</footer>
 </section>
 </main>
-<dialog id="okno" aria-labelledby="okno-t"><div class="gora"><h2 id="okno-t"></h2><button type="button" id="zamknij">×</button></div><div id="formularz-kontaktowy"></div></dialog>
-<script src="/kontakt-klucze.js"></script>
-<script src="/kontakt.js"></script>
+<div id="formularz"><h2 id="formularz-t">Napisz do nas</h2><div id="formularz-kontaktowy" data-od-razu><p class="kf-brak">Formularz się nie wczytał. Odśwież stronę albo napisz z gry, w oknie „Dla Rodziców”.</p></div></div>
+<script src="/kontakt-klucze.js?v=73"></script>
+<script src="/kontakt.js?v=73"></script>
 <script>
 (function(){
   var j=['pl','de','en'],d=document;
@@ -198,22 +196,21 @@ dialog::backdrop{background:rgba(10,28,22,.6);-webkit-backdrop-filter:blur(5px);
     scrollTo(0,0);
   }
   addEventListener('hashchange',pokaz);pokaz();
-  // Formularz kontaktowy leży na stronie studia (ta sama domena). Adresu odbiorcy nie ma w kodzie.
-  var okno=d.getElementById('okno'),wstawiony=false,brak={pl:'Formularz się nie wczytał. Odśwież stronę albo napisz z gry, w oknie „Dla Rodziców”.',de:'Das Formular wurde nicht geladen. Lade die Seite neu oder schreib aus dem Spiel, im Fenster „Für Eltern“.',en:'The form did not load. Reload the page or write from the game, in the “For Parents” window.'};
+  // Formularz kontaktowy leży na stronie studia (ta sama domena) i powstaje od razu. Adresu odbiorcy nie ma w kodzie.
+  function jezyk(){
+    var k=d.documentElement.lang,b=d.querySelector('.kf-brak');
+    d.getElementById('formularz-t').textContent={pl:'Napisz do nas',de:'Schreib uns',en:'Write to us'}[k];
+    if(b)b.textContent=BRAK[k];
+    if(window.Kontakt)Kontakt.jezyk(k);
+  }
+  var BRAK={pl:'Formularz się nie wczytał. Odśwież stronę albo napisz z gry, w oknie „Dla Rodziców”.',de:'Das Formular wurde nicht geladen. Lade die Seite neu oder schreib aus dem Spiel, im Fenster „Für Eltern“.',en:'The form did not load. Reload the page or write from the game, in the “For Parents” window.'};
+  addEventListener('hashchange',jezyk);jezyk();
   d.querySelectorAll('.napisz').forEach(function(b){
     b.addEventListener('click',function(){
-      var k=d.documentElement.lang,miejsce=d.getElementById('formularz-kontaktowy');
-      d.getElementById('okno-t').textContent={pl:'Napisz do nas',de:'Schreib uns',en:'Write to us'}[k];
-      d.getElementById('zamknij').setAttribute('aria-label',{pl:'Zamknij',de:'Schließen',en:'Close'}[k]);
-      if(!window.Kontakt)miejsce.textContent=brak[k];
-      else if(wstawiony)Kontakt.jezyk(k);
-      else{Kontakt.wstaw(miejsce,k);wstawiony=true;}
-      okno.showModal();
+      d.getElementById('formularz').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      var p=d.getElementById('k-imie');if(p)p.focus({preventScroll:true});
     });
   });
-  d.getElementById('zamknij').addEventListener('click',function(){okno.close();});
-  // Link do polityki w formularzu prowadzi na tę samą stronę, więc po prostu zamyka okno.
-  okno.addEventListener('click',function(e){if(e.target===okno||e.target.closest('.kf-pryw')){if(e.target!==okno)e.preventDefault();okno.close();}});
 })();
 </script>
 </body>
